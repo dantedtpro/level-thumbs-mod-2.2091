@@ -169,9 +169,9 @@
     "dependencies": {
         "dankmeme.argon": ">=2.0.0-beta.1",
         "geode.node-ids": ">=1.25.1",
-        "prevter.imageplus": ">=1.0.0",
+        "prevter.imageplus": ">=1.2.3",
         "eclipse.eclipse-menu": {
-            "version": ">=1.9.2",
+            "version": ">=1.10.2",
             "required": false
         }
     }
