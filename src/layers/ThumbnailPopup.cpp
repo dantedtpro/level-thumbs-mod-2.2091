@@ -27,7 +27,7 @@ void ThumbnailPopup::onOpenFolder(CCObject* sender) {
     Notification::create(fmt::format("Level ID: {}", m_levelID), nullptr)->show();
 }
 
-class EditNotePopup : public Popup, public TextInputDelegate {
+class EditNotePopup : public Popup {
 public:
     static EditNotePopup* create(std::string currentNote, Function<void(std::string)> onSubmit) {
         auto ret = new EditNotePopup();
@@ -80,8 +80,8 @@ public:
         textInput->setScale(0.7f);
         textInput->setAnchorPoint({0.f, 0.f});
         textInput->setLabelPlaceholderColor({200, 200, 200});
-        textInput->setDelegate(this);
-        textInput->addTextArea(TextArea::create("", "chatFont.fnt", 1.f, 280.f, {0.5f, 0.5f}, 20.f, true));
+        textInput->setDelegate(static_cast<TextInputDelegate*>(this));
+        textInput->addTextArea(TextArea::create("", "chatFont.fnt", 1.f, 280.f, {0.5f, 0.5f}, 20.f, true, 0));
         m_mainLayer->addChildAtPosition(textInput, Anchor::Bottom, {0, 85});
         m_textInput = textInput;
 
