@@ -6,7 +6,7 @@
 #include <matjson/std.hpp>
 #include <asp/fs/std.hpp>
 #include <string>
-#include <argon/argon.hpp>
+#include <dankmeme.argon/argon.hpp>
 #include <Geode/modify/AccountHelpLayer.hpp>
 #include <Geode/ui/Notification.hpp>
 #include <Geode/utils/web.hpp>
@@ -342,10 +342,11 @@ AuthManager::LoginFuture AuthManager::login() {
             co_return Err("Incompatible Geometry Dash server URL: <cr>{}</c> (expected <cy>{}</c>)", data->serverUrl, m_serverMetadata->gdBaseUrl);
         }
 
-        GEODE_CO_UNWRAP(argon::setServerUrl(m_serverMetadata->argonBaseUrl));
+        argon::overrideArgonServer(m_serverMetadata->argonBaseUrl);
     }
 
-    auto argonRes = co_await argon::startAuth(data.value());
+    argon::g_overrides.account = data.value();
+    auto argonRes = co_await argon::startAuth();
     if (!argonRes) {
         co_return Err(fmt::format("Argon auth error: {}", argonRes.unwrapErr()));
     }
